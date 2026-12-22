@@ -3,7 +3,6 @@ import mysql.connector
 import pandas as pd
 import config
 
-
 def get_connection():
     """Open a connection to the MySQL database."""
     return mysql.connector.connect(
@@ -11,9 +10,12 @@ def get_connection():
         user=config.DB_USER,
         password=config.DB_PASSWORD,
         database=config.DB_NAME,
-        port=3306,
+        port=config.DB_PORT,
+        ssl_ca=config.DB_SSL_CA,
+        ssl_verify_cert=True,
         use_pure=True
     )
+
 
 def run_select(sql, values=()):
     """Run a SELECT query and return all rows (READ)."""
