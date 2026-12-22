@@ -6,3 +6,4 @@ DB_USER = st.secrets["mysql"]["user"]
 DB_PASSWORD = st.secrets["mysql"]["password"]
 DB_NAME = st.secrets["mysql"]["database"]
 DB_PORT = int(st.secrets["mysql"]["port"])
+DB_SSL_CA = st.secrets["mysql"]["ssl_ca"]
